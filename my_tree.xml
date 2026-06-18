@@ -1,0 +1,109 @@
+<root main_tree_to_execute = "QuadrupedBrain" BTCPP_format="4">
+    <BehaviorTree ID="QuadrupedBrain">
+        <Fallback name="GlobalSafetyLogic">
+            
+            <Sequence name="FallRecovery">
+                <Condition ID="IsRobotFallen" />
+                <Action    ID="StopAllMotors" />
+                <Action    ID="ExecuteRecoveryGait" /> </Sequence>
+
+            <Sequence name="BatteryCheck">
+                <Condition ID="IsBatteryLow" />
+                <Action    ID="SwitchToEnergySavingMode" />
+                <Action    ID="NavigateToDockingStation" />
+                <Action    ID="DockAndCharge" />
+            </Sequence>
+
+            <Sequence name="PatrolRoutine">
+                <Action ID="NavigateToWaypoint" target_pose="Waypoint_A" />
+                
+                <Fallback name="GaitAdaptation">
+                    <Sequence name="StairsHandling">
+                        <Condition ID="IsTerrainStairs" />
+                        <Action    ID="SwitchGait" target_gait="StairClimbing" />
+                    </Sequence>
+                    <Sequence name="RoughTerrainHandling">
+                        <Condition ID="IsTerrainRough" />
+                        <Action    ID="SwitchGait" target_gait="Trot" />
+                    </Sequence>
+                    <Action ID="SwitchGait" target_gait="NormalWalk" />
+                </Fallback>
+
+                <Action ID="PerformEnvironmentScan" />
+            </Sequence>
+
+        </Fallback>
+    </BehaviorTree>
+</root><root main_tree_to_execute = "QuadrupedBrain" BTCPP_format="4">
+    <BehaviorTree ID="QuadrupedBrain">
+        <Fallback name="GlobalSafetyLogic">
+            
+            <Sequence name="FallRecovery">
+                <Condition ID="IsRobotFallen" />
+                <Action    ID="StopAllMotors" />
+                <Action    ID="ExecuteRecoveryGait" /> </Sequence>
+
+            <Sequence name="BatteryCheck">
+                <Condition ID="IsBatteryLow" />
+                <Action    ID="SwitchToEnergySavingMode" />
+                <Action    ID="NavigateToDockingStation" />
+                <Action    ID="DockAndCharge" />
+            </Sequence>
+
+            <Sequence name="PatrolRoutine">
+                <Action ID="NavigateToWaypoint" target_pose="Waypoint_A" />
+                
+                <Fallback name="GaitAdaptation">
+                    <Sequence name="StairsHandling">
+                        <Condition ID="IsTerrainStairs" />
+                        <Action    ID="SwitchGait" target_gait="StairClimbing" />
+                    </Sequence>
+                    <Sequence name="RoughTerrainHandling">
+                        <Condition ID="IsTerrainRough" />
+                        <Action    ID="SwitchGait" target_gait="Trot" />
+                    </Sequence>
+                    <Action ID="SwitchGait" target_gait="NormalWalk" />
+                </Fallback>
+
+                <Action ID="PerformEnvironmentScan" />
+            </Sequence>
+
+        </Fallback>
+    </BehaviorTree>
+</root><root main_tree_to_execute = "QuadrupedBrain" BTCPP_format="4">
+    <BehaviorTree ID="QuadrupedBrain">
+        <Fallback name="GlobalSafetyLogic">
+            
+            <Sequence name="FallRecovery">
+                <Condition ID="IsRobotFallen" />
+                <Action    ID="StopAllMotors" />
+                <Action    ID="ExecuteRecoveryGait" /> </Sequence>
+
+            <Sequence name="BatteryCheck">
+                <Condition ID="IsBatteryLow" />
+                <Action    ID="SwitchToEnergySavingMode" />
+                <Action    ID="NavigateToDockingStation" />
+                <Action    ID="DockAndCharge" />
+            </Sequence>
+
+            <Sequence name="PatrolRoutine">
+                <Action ID="NavigateToWaypoint" target_pose="Waypoint_A" />
+                
+                <Fallback name="GaitAdaptation">
+                    <Sequence name="StairsHandling">
+                        <Condition ID="IsTerrainStairs" />
+                        <Action    ID="SwitchGait" target_gait="StairClimbing" />
+                    </Sequence>
+                    <Sequence name="RoughTerrainHandling">
+                        <Condition ID="IsTerrainRough" />
+                        <Action    ID="SwitchGait" target_gait="Trot" />
+                    </Sequence>
+                    <Action ID="SwitchGait" target_gait="NormalWalk" />
+                </Fallback>
+
+                <Action ID="PerformEnvironmentScan" />
+            </Sequence>
+
+        </Fallback>
+    </BehaviorTree>
+</root>讲解一下这些什么意思
